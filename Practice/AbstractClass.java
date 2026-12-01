@@ -1,4 +1,3 @@
-
 interface Animals {
     void Food();
 }
@@ -7,20 +6,25 @@ class Animal {
     int age;
     String sound;
 
-    void says() {
+    public void says() {
         System.out.println("It says: " + sound);
     } 
 }
 
 class Dogs extends Animal implements Animals {
-    Dog() {
-        String name = "Labrador";
-        String sound = "Woof";
+    Dogs() {
+        name = "Labrador";
+        sound = "Woof";
+    }
+    void Food() {
+        System.out.print("Dog eats: Dog food");
     }
 }
 class AbstractClass {
     public static void main(String[] args) {
-        Dog d = new Dog();
-        says();
+        Dogs d = new Dogs();
+
+        d.says();
+        d.Food();
     }
 }
