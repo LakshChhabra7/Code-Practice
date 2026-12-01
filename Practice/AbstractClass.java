@@ -16,7 +16,7 @@ class Dogs extends Animal implements Animals {
         name = "Labrador";
         sound = "Woof";
     }
-    void Food() {
+    public void Food() {
         System.out.print("Dog eats: Dog food");
     }
 }
