@@ -4,16 +4,18 @@ import java.io.FileNotFoundException;
 
 class readFiles {
     public static void main(String[] args) {
-        try {
-            File f1 = new File("readFileTeste.txt");
-            Scanner s = new Scanner(f1);
+        
+        File f1 = new File("readFileTeste.txt");
+        try (Scanner sc = new Scanner(f1)) {
             System.out.println("Reading files");
-            while (s.hasNext()) {
-                String sc = s.nextLine();
-                System.out.println(sc);
+            while (sc.hasNext()) {
+                String s = sc.nextLine();
+                System.out.println(s);
             }
         } catch (FileNotFoundException e) {
-            System.out.println("Error occured: " + e);
+            System.out.println("Error occured: Could not find the file.");
+        } finally {
+            System.out.println("This ends here");
         }
     }
 }
